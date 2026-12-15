@@ -20,3 +20,4 @@ models/*
 *.joblib
 *.pkl
 *.pem
+!data/Customer Churn.csv

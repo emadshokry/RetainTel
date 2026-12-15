@@ -6,7 +6,20 @@ A telecom retention team can call only a limited number of customers each day. R
 
 ## Project status
 
-The repository is ready for the first experiment. [Dataset selection](data/README.md) is under review. Training and deployment have not started.
+[Open the executed notebook](notebooks/RetainTel.ipynb) to see five customer records and a field guide. The [UCI Iranian Churn dataset](data/README.md) has 3,150 rows, 13 candidate inputs and one target. Training and deployment have not started.
+
+## Run the preview
+
+In Google Colab, upload the notebook and choose **Runtime → Run all**. It can load the public ZIP from UCI without GitHub authentication.
+
+For local use, run these commands from the repository root with Python 3.11 in an activated virtual environment.
+
+~~~bash
+python -m pip install -r requirements.txt jupyterlab
+python -m jupyter lab notebooks/RetainTel.ipynb
+~~~
+
+Select the Python kernel and run all cells. The local CSV allows offline use once dependencies are installed.
 
 ## How we will measure success
 

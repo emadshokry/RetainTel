@@ -1,20 +1,18 @@
-# Choosing the dataset
+# Iranian Churn
 
-**Question** — Can a telecom provider use a customer's past activity to estimate whether they will leave by a later date?
+Iranian Churn [Dataset]. (2020). UCI Machine Learning Repository. [DOI 10.24432/C5JW3Z](https://doi.org/10.24432/C5JW3Z) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-## Recommended candidate
+[Dataset description](https://archive.ics.uci.edu/dataset/563/iranian+churn+dataset) · [Download the source ZIP](https://archive.ics.uci.edu/static/public/563/iranian+churn+dataset.zip)
 
-[UCI Iranian Churn](https://archive.ics.uci.edu/dataset/563/iranian+churn+dataset) covers 3,150 customers. UCI describes 13 features aggregated over the first nine months and a churn label recorded at the end of month 12. The gap gives a retention team three months to act.
+The file **Customer Churn.csv** is copied unchanged from the archive. Its SHA-256 checksum is
+`90d5fb6bd1630cd4de4b4d28fcf8b4cb92a8f6ab7484605b0799d47386f7dbe1`.
 
-Call failures, complaints, call activity and SMS frequency describe the customer experience directly. The data comes from one provider in Iran. Performance elsewhere would need separate validation.
+## Why use these records?
 
-Before training, check the meaning and availability of Status and Customer Value, examine repeated rows, and confirm the distribution of Churn. Keep features out if they contain information learned after the prediction date.
+The 3,150 customer records include call activity, failed calls, SMS frequency and complaints. The first nine months of observations precede the month-12 churn label by three months. A retention team could use this interval to prioritize calls. The records come from one Iranian telecom provider, so performance on other providers remains unknown.
 
-## Other options
+## Reproduce the preview
 
-- The supplied IBM Telco sample has 7,043 customers and useful billing and contract details. Its file lacks call and complaint history.
-- The separate churn notebook uses support calls and payment delays. Its saved XGBoost accuracy changed from 50.34% on the supplied split to 93.37% after combining and repartitioning the files. The original CSVs were unavailable for verification. The two scores answer different evaluation questions.
+Run [RetainTel.ipynb](../notebooks/RetainTel.ipynb) from the notebooks folder. It uses the local CSV when available and can read the UCI archive in a fresh Colab runtime. The notebook includes the field definitions.
 
-## Data handling
-
-Record the selected source, license, file name and retrieval steps here before training. Keep raw files in this folder locally. Never commit personal customer records.
+Three headers contain double spaces. Preserve the original file. Check the timing of Status and Customer Value and inspect repeated records before modeling.
