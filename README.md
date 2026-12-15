@@ -4,6 +4,8 @@
 
 A telecom retention team can call only a limited number of customers each day. RetainTel aims to help that team decide whom to contact first using customer activity recorded before the decision.
 
+[Read the proposal (PDF)](docs/RetainTel-Proposal.pdf) or [download the editable version (Word)](docs/RetainTel-Proposal.docx).
+
 ## Project status
 
 [Open the executed notebook](notebooks/RetainTel.ipynb) for a field guide and the Step 4 data checks. The [UCI Iranian Churn dataset](data/README.md) has 3,150 rows, 13 candidate inputs and one target. Training and deployment have not started.
