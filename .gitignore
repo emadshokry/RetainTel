@@ -21,3 +21,4 @@ models/*
 *.pkl
 *.pem
 !data/Customer Churn.csv
+!data/split_indices.csv

@@ -8,11 +8,23 @@ A telecom retention team can call only a limited number of customers each day. R
 
 ## Project status
 
-[Open the executed notebook](notebooks/RetainTel.ipynb) for a field guide and the Step 4 data checks. The [UCI Iranian Churn dataset](data/README.md) has 3,150 rows, 13 candidate inputs and one target. Training and deployment have not started.
+[Open the executed notebook](notebooks/RetainTel.ipynb) for the field guide, quality checks and Step 6 split. The [UCI Iranian Churn dataset](data/README.md) has 3,150 rows, 13 candidate inputs and one target. Training and deployment have not started.
 
 Of 3,150 records, 495 show churn (15.71%). Predicting that everyone stays would miss all 495 while scoring 84.29% on the full file. These percentages describe the dataset, not a model evaluation.
 
 The notebook flags 300 extra copies of complete rows, a one-to-one mapping between Age and Age Group, and seven charge levels above the documented range. No rows have been removed.
+
+## Fixed data split
+
+[Split assignments](data/split_indices.csv) use zero-based row numbers in the original CSV. Step 6 keeps each of the 2,836 distinct input profiles in one set, including the 14 profiles with both outcomes. It samples within each outcome group using seed 42. The percentages below measure churn in each set.
+
+| Set | Records | Profiles | Departures | Churn rate |
+| --- | ---: | ---: | ---: | ---: |
+| Training | 1,901 | 1,702 | 298 | 15.68% |
+| Validation | 613 | 567 | 95 | 15.50% |
+| Test | 636 | 567 | 102 | 16.04% |
+
+Use training data to fit transformations and validation data to choose settings. Reserve test data for final evaluation. Exact input matching cannot establish identity without a customer ID.
 
 ## Run the notebook
 
