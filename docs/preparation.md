@@ -35,6 +35,6 @@ Age repeats the group information. Customer Value has no reproducible formula in
 
 Use the output of encode(build_features(clean_headers(...))) on the source feature tables, with the exact column order in X_train_ready. The function build_features removes age and customer_value from the original table. A future form will already omit both.
 
-Use X_train_ready, X_val_ready and X_test_ready for tree models. For logistic regression and KNN, use the corresponding scaled arrays. Fit the scaler once on training rows only. Save the fitted scaler and field order with the chosen model in Step 19 when needed.
+Use X_train_ready, X_val_ready and X_test_ready for tree models. For logistic regression and KNN, use the corresponding scaled arrays. Fit the scaler once on training rows only. Step 18 also evaluates models without seconds_per_call. The selected forest uses the eleven original inputs after encoding. It does not require a scaler. See the [model guide](../models/README.md).
 
-The last notebook cell verifies index alignment, finite values, standardization and the absence of identical final profiles across splits. The checks cannot detect a customer appearing under different profiles because the file has no customer ID.
+The final check in Step 10 verifies index alignment, finite values, standardization and the absence of identical final profiles across splits. The checks cannot detect a customer appearing under different profiles because the file has no customer ID.

@@ -8,11 +8,32 @@ A telecom retention team can call only a limited number of customers each day. R
 
 ## Project status
 
-[Open the executed notebook](notebooks/RetainTel.ipynb) for Steps 3–10. The [UCI Iranian Churn dataset](data/README.md) has 3,150 rows, 13 candidate inputs and one target. Training and deployment have not started.
+[Open the executed notebook](notebooks/RetainTel.ipynb) for Steps 3–19. The [UCI Iranian Churn dataset](data/README.md) has 3,150 rows, 13 candidate inputs and one target. The selected forest is trained and tested. The web app and deployment are pending.
 
 Of 3,150 records, 495 show churn (15.71%). Predicting that everyone stays would miss all 495 while scoring 84.29% on the full file. These percentages describe the dataset, not a model evaluation.
 
 The notebook flags 300 extra copies of complete rows, a one-to-one mapping between Age and Age Group, and seven charge levels above the documented range. No rows have been removed.
+
+## Held-out results
+
+**Random Forest** reached 94.50% test accuracy and identified 95 of 102 departures. It made 28 false alerts and missed 7 departures. Step 18 selected it by validation accuracy, then F1 and recall. The selected configuration uses 100 trees, depth 12, seed 42, eleven unscaled inputs and a cutoff of 0.30.
+
+| Model | Validation accuracy | Test accuracy | Test precision | Test recall | Test F1 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Baseline | 84.50% | 83.96% | 0.00% | 0.00% | 0.00% |
+| Random Forest | 97.23% | 94.50% | 77.24% | 93.14% | 84.44% |
+| Decision Tree | 96.90% | 94.18% | 82.18% | 81.37% | 81.77% |
+| KNN | 95.92% | 94.97% | 79.17% | 93.14% | 85.59% |
+| Logistic Regression | 91.52% | 89.94% | 85.19% | 45.10% | 58.97% |
+| Naive Bayes | 80.75% | 77.67% | 41.15% | 91.18% | 56.71% |
+
+The five classifiers and majority baseline share the same test records. KNN made three more correct decisions than the forest on this sample. The winner was fixed before testing. The validation score reflects selection from 590 comparisons. The test result is an internal estimate for this dataset.
+
+![Test set scores and the confusion matrix](docs/results/comparison.png)
+
+With a budget of 50 calls, ranking by forest score found 49 departures. Starting with the 57 complaints and breaking ties with seed 42 found 39. This does not establish whether contact would prevent churn.
+
+[Starting validation scores](docs/results/starting_validation.csv), [tuning comparisons](docs/results/tuning.csv), [chosen validation scores](docs/results/validation.csv), [test scores](docs/results/test.csv) and [50-call results](docs/results/outreach.csv) are available as CSV files. The metric columns use fractions from 0 to 1.
 
 ## Phase 2 outputs
 
@@ -45,11 +66,7 @@ python -m jupyter lab notebooks/RetainTel.ipynb
 
 Select the Python kernel and run all cells. The local CSV allows offline use once dependencies are installed.
 
-## How we will measure success
-
-A simple baseline predicts the most frequent class in the training data. We will compare it with logistic regression, KNN, a decision tree, a random forest and Naive Bayes.
-
-We will use validation accuracy to compare settings and track recall, precision and F1 for customers who leave. The final confusion matrix will show how many at-risk customers we missed and how many unnecessary calls we might make. The test set stays separate until the choices are fixed.
+Step 19 exports the classifier to models/retaintel.joblib. Follow the [reload instructions](models/README.md) to check the saved model in a separate Python process.
 
 ## Project map
 

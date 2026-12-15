@@ -22,3 +22,10 @@ models/*
 *.pem
 !data/Customer Churn.csv
 !data/split_indices.csv
+!docs/results/starting_validation.csv
+!docs/results/validation.csv
+!docs/results/test.csv
+!docs/results/outreach.csv
+!docs/results/tuning.csv
+!models/README.md
+!models/verify_model.py
