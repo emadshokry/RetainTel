@@ -8,11 +8,17 @@ A telecom retention team can call only a limited number of customers each day. R
 
 ## Project status
 
-[Open the executed notebook](notebooks/RetainTel.ipynb) for the field guide, quality checks and Step 6 split. The [UCI Iranian Churn dataset](data/README.md) has 3,150 rows, 13 candidate inputs and one target. Training and deployment have not started.
+[Open the executed notebook](notebooks/RetainTel.ipynb) for Steps 3–10. The [UCI Iranian Churn dataset](data/README.md) has 3,150 rows, 13 candidate inputs and one target. Training and deployment have not started.
 
 Of 3,150 records, 495 show churn (15.71%). Predicting that everyone stays would miss all 495 while scoring 84.29% on the full file. These percentages describe the dataset, not a model evaluation.
 
 The notebook flags 300 extra copies of complete rows, a one-to-one mapping between Age and Age Group, and seven charge levels above the documented range. No rows have been removed.
+
+## Phase 2 outputs
+
+The [input guide](docs/preparation.md) explains the 11 source fields, average seconds per call and category codes. Every row remains assigned to its original set. The notebook produces 12 numeric model inputs in both original units and standardized form. Only the training set supplies the scaling statistics.
+
+[Training charts](docs/training-churn.png) show observed departure rates by complaint, account status, tariff plan and call count. Of 134 training records with a complaint, 112 ended in churn. Another 186 departures had no complaint. These training-only counts differ from the full-file proposal statistics.
 
 ## Fixed data split
 
