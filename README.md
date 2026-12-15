@@ -6,9 +6,13 @@ A telecom retention team can call only a limited number of customers each day. R
 
 ## Project status
 
-[Open the executed notebook](notebooks/RetainTel.ipynb) to see five customer records and a field guide. The [UCI Iranian Churn dataset](data/README.md) has 3,150 rows, 13 candidate inputs and one target. Training and deployment have not started.
+[Open the executed notebook](notebooks/RetainTel.ipynb) for a field guide and the Step 4 data checks. The [UCI Iranian Churn dataset](data/README.md) has 3,150 rows, 13 candidate inputs and one target. Training and deployment have not started.
 
-## Run the preview
+Of 3,150 records, 495 show churn (15.71%). Predicting that everyone stays would miss all 495 while scoring 84.29% on the full file. These percentages describe the dataset, not a model evaluation.
+
+The notebook flags 300 extra copies of complete rows, a one-to-one mapping between Age and Age Group, and seven charge levels above the documented range. No rows have been removed.
+
+## Run the notebook
 
 In Google Colab, upload the notebook and choose **Runtime → Run all**. It can load the public ZIP from UCI without GitHub authentication.
 
