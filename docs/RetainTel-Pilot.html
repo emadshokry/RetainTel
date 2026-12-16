@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RetainTel · Pilot calculator</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f7fc;color:#19203a;font:16px/1.5 "Segoe UI",sans-serif;margin:0}main{max-width:980px;margin:auto;padding:4vw 20px}header{color:#5942cd;font-weight:750;font-size:22px}header span{font-weight:500;color:#59617a;font-size:15px;margin-left:14px}h1{font-size:clamp(27px,4vw,39px);letter-spacing:-1px;line-height:1.2;margin-bottom:8px}p{color:#505b73;margin:8px 0 18px}section{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:30px 0}article,form{border-radius:20px;background:white;padding:clamp(18px,3vw,30px);border:1px solid #e1e4f1}article{background:#201947;color:white;display:flex;flex-direction:column;justify-content:center}h2{font-size:18px;margin:0 0 16px}label{display:block;font-weight:600;font-size:15px}input{width:100%;padding:11px;border:1px solid #b7bfd4;font:inherit;color:inherit;border-radius:9px;margin:6px 0 14px}button{border:none;border-radius:9px;padding:12px 17px;background:#5942cd;color:white;font:600 15px "Segoe UI";cursor:pointer}article p{color:#e0dcff}strong{font-size:clamp(26px,4vw,40px);color:#86efd9;overflow-wrap:anywhere}#target{border-top:1px solid #ffffff40;padding-top:20px;font-size:18px}small{font-size:14px;color:#c9c3ef}footer{border-left:4px solid #5942cd;padding:2px 16px}footer p{margin:4px 0}input:invalid{border-color:#bc344e}@media(max-width:680px){section{grid-template-columns:1fr}}
+</style>
+<main>
+<header>RetainTel <span>Market readiness / Pilot calculator</span></header>
+<h1>How many extra customers cover the cost?</h1>
+<p>Compare two teams making 1,000 calls each per month. One uses RetainTel and the other starts with complaints. Enter a scenario for one monthly cohort, measured after 90 days.</p>
+<section>
+<form id="inputs">
+<h2>Scenario assumptions</h2>
+<label>Additional monthly cost (EGP)<input type="number" min="0" max="100000000" required value="3000"></label>
+<label>90-day margin per customer (EGP)<input type="number" min="1" max="1000000" required value="300"></label>
+<label>Extra customers retained vs. complaints first<input type="number" min="-1000" max="1000" required value="15"></label>
+<button type="reset">Reset example</button>
+</form>
+<article aria-live="polite">
+<small>NET CONTRIBUTION FOR THIS COHORT</small>
+<strong id="net"></strong><p id="formula"></p>
+<b id="target"></b><p id="difference"></p>
+<small>Include the license, extra staff time and differences in offer costs. Shared call costs cancel out.</small>
+</article>
+</section>
+<footer><b>Why the example uses hypothetical numbers</b>
+<p>RetainTel identified 49 departures in 50 selections, compared with 39 for complaints first. The difference of 10 measures detection. Only a controlled trial can estimate additional retention. The example values are editable assumptions.</p></footer>
+</main>
+<script>
+const form=document.querySelector('form'), el=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('en-US');
+function scenario(cost,margin,extra){
+ const needed=Math.ceil(cost/margin);
+ return {needed,net:extra*margin-cost,gap:extra-needed};
+}
+function update(){
+ if(!form.checkValidity()){
+  el('net').textContent='Check inputs';
+  el('formula').textContent='Enter whole numbers. Cost must be nonnegative, margin positive and the retention difference between −1,000 and 1,000.';
+  el('target').textContent=el('difference').textContent='';return;
+ }
+ const [c,m,e]=Array.from(form.querySelectorAll('input'),i=>i.valueAsNumber);
+ const {needed,net,gap}=scenario(c,m,e);
+ el('net').textContent='EGP '+fmt(net);
+ el('net').style.color=net<0?'#ffb9be':'#86efd9';
+ el('formula').textContent=fmt(e)+' × EGP '+fmt(m)+' − EGP '+fmt(c);
+ el('target').textContent='Minimum extra customers to cover cost · '+fmt(needed);
+ el('difference').textContent=needed>1000?'Beyond the 1,000-call budget.':net===0?'Exactly at break-even.':gap<0?fmt(-gap)+' more needed to cover cost.':gap===0?'Cost covered at the minimum whole number of customers.':fmt(gap)+' above the minimum.';
+}
+form.oninput=update;form.onreset=()=>setTimeout(update,0);form.onsubmit=e=>e.preventDefault();update();
+</script></html>

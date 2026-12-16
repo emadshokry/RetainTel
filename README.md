@@ -35,6 +35,15 @@ With a budget of 50 calls, ranking by forest score found 49 departures. Starting
 
 [Starting validation scores](docs/results/starting_validation.csv), [tuning comparisons](docs/results/tuning.csv), [chosen validation scores](docs/results/validation.csv), [test scores](docs/results/test.csv) and [50-call results](docs/results/outreach.csv) are available as CSV files. The metric columns use fractions from 0 to 1.
 
+## Phase 5 · Market readiness
+
+[Read the two-page market brief](docs/RetainTel-Market.pdf) or [download the pilot calculator](docs/RetainTel-Pilot.html) and open it in a browser. Both work offline. The source links in the brief require internet access.
+
+- **Step 26** identifies the buyer, daily call budget and value of a ranked queue. Of the 57 test accounts with complaints, 45 later left. Any 50 of those 57 contain 38 to 45 departures. The model selected 49 departures in 50 slots.
+- **Step 27** compares the complaint queue, RetainTel, [Microsoft Dynamics 365 Customer Insights](https://learn.microsoft.com/en-us/dynamics365/customer-insights/data/predictions) and [Pega Customer Decision Hub](https://academy.pega.com/sites/default/files/media/documents/2025-09/MIS26306-9-EN-StudentGuide.pdf#page=18) by workflow. Only the complaint rule and RetainTel were tested on our data.
+- **Step 28** proposes a paid pilot and monthly team license. Change costs, contribution margin and incremental retention in the calculator. All financial values are illustrative.
+- **Step 29** specifies a randomized trial and rollout safeguards. Measure extra retention against usual service before making claims about savings.
+
 ## Phase 2 outputs
 
 The [input guide](docs/preparation.md) explains the 11 source fields, average seconds per call and category codes. Every row remains assigned to its original set. The notebook produces 12 numeric model inputs in both original units and standardized form. Only the training set supplies the scaling statistics.
