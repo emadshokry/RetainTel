@@ -232,7 +232,7 @@ function results(){
 }
 function modelView(){
  const metrics=[['Accuracy','94.50%','601 of 636 correct'],['Precision','77.24%','95 of 123 alerts'],['Recall','93.14%','95 of 102 departures'],['F1 score','84.44%','Balance of precision and recall']];
- const rows=[['Random Forest','97.23','94.50','77.24','93.14','84.44'],['KNN','95.92','94.97','79.17','93.14','85.59'],['Decision Tree','96.90','94.18','82.18','81.37','81.77'],['Logistic Regression','91.52','89.94','85.19','45.10','58.97'],['Naive Bayes','80.75','77.67','41.15','91.18','56.71'],['Majority baseline','84.50','83.96','0.00','0.00','0.00']];
+ const rows=[['Random Forest','97.23','94.50','77.24','93.14','84.44'],['KNN','95.92','94.97','79.17','93.14','85.59'],['Decision Tree','96.90','94.18','82.18','81.37','81.77'],['Logistic Regression','91.52','89.94','85.19','45.10','58.97'],['Naive Bayes','80.75','77.67','41.15','91.18','56.71']];
  main.innerHTML=head('Model insights','Random Forest · 100 trees · 11 inputs · 636 held-out test records',false)+
  `<section class="kpis modelcards">${metrics.map(([k,v,s])=>`<div class="card kpi"><div class="klabel">${k}</div><div class="num">${v}</div><small>${s}</small></div>`).join('')}</section>
  <section class="card tablecard"><div class="row tablehead"><h2>Classifier comparison</h2><span class="chip">Test results</span></div>
