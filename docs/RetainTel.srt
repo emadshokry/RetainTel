@@ -1,0 +1,283 @@
+1
+00:00:00,400 --> 00:00:02,540
+Imagine a telecom team with time
+
+2
+00:00:02,540 --> 00:00:04,680
+to call just fifty customers today.
+
+3
+00:00:04,680 --> 00:00:07,534
+Should it start with the customers who complained,
+
+4
+00:00:07,534 --> 00:00:10,387
+or look at how people use the service?
+
+5
+00:00:10,387 --> 00:00:13,597
+Retain Tel helps agents decide whom to call first.
+
+6
+00:00:13,597 --> 00:00:16,451
+The goal is to spot customers at risk
+
+7
+00:00:16,451 --> 00:00:19,661
+of leaving while there is still time to help.
+
+8
+00:00:21,400 --> 00:00:23,962
+The data comes from the Iranian churn
+
+9
+00:00:23,962 --> 00:00:26,524
+dataset at the U C I repository.
+
+10
+00:00:26,524 --> 00:00:29,452
+Only about sixteen percent of these customers left.
+
+11
+00:00:29,452 --> 00:00:32,381
+A system that always predicts that everyone stays
+
+12
+00:00:32,381 --> 00:00:34,943
+would look accurate, yet miss every departure.
+
+13
+00:00:34,943 --> 00:00:38,969
+That is why we also measure how many departing customers the
+
+14
+00:00:38,969 --> 00:00:42,995
+model finds and how many alerts turn out to be false.
+
+15
+00:00:44,400 --> 00:00:49,024
+The first check found three hundred extra copies of complete records.
+
+16
+00:00:49,024 --> 00:00:51,546
+To reduce leakage, identical input profiles
+
+17
+00:00:51,546 --> 00:00:54,489
+stayed together when we split the data.
+
+18
+00:00:54,489 --> 00:00:56,591
+We kept all the rows.
+
+19
+00:00:56,591 --> 00:01:00,795
+We left out customer value because its calculation was unclear,
+
+20
+00:01:00,795 --> 00:01:04,999
+and kept age group instead of using both age fields.
+
+21
+00:01:04,999 --> 00:01:08,362
+For models that need scaling, only the training
+
+22
+00:01:08,362 --> 00:01:11,304
+records supplied the averages and standard deviations.
+
+23
+00:01:13,400 --> 00:01:16,983
+We compared five traditional classifiers against the majority baseline.
+
+24
+00:01:16,983 --> 00:01:20,565
+Validation results determined the winner before the final test.
+
+25
+00:01:20,565 --> 00:01:24,944
+The random forest uses one hundred decision trees and eleven inputs.
+
+26
+00:01:24,944 --> 00:01:27,333
+It flags a score of thirty
+
+27
+00:01:27,333 --> 00:01:29,721
+out of a hundred or higher.
+
+28
+00:01:29,721 --> 00:01:33,702
+Switching to the nearest neighbors model after seeing its test
+
+29
+00:01:33,702 --> 00:01:37,285
+score would turn the test into another selection step.
+
+30
+00:01:39,400 --> 00:01:43,439
+On the test set, the forest classified six hundred and
+
+31
+00:01:43,439 --> 00:01:47,478
+one records correctly, giving ninety four point five percent accuracy.
+
+32
+00:01:47,478 --> 00:01:49,902
+It found ninety five of the
+
+33
+00:01:49,902 --> 00:01:52,729
+hundred and two departures, and missed seven.
+
+34
+00:01:52,729 --> 00:01:55,153
+Of the hundred and twenty three
+
+35
+00:01:55,153 --> 00:01:57,576
+alerts, twenty eight were false alarms.
+
+36
+00:01:57,576 --> 00:02:01,616
+An agent still needs to check each account before calling.
+
+37
+00:02:03,400 --> 00:02:07,462
+The dashboard opens with the test profiles and fictional customer names.
+
+38
+00:02:07,462 --> 00:02:10,785
+Sixty nine accounts are in the high risk band.
+
+39
+00:02:10,785 --> 00:02:13,000
+They are already part of the
+
+40
+00:02:13,000 --> 00:02:15,585
+hundred and twenty three flagged for review.
+
+41
+00:02:15,585 --> 00:02:18,539
+A manager can import a file of up
+
+42
+00:02:18,539 --> 00:02:21,862
+to a thousand rows or enter a single profile.
+
+43
+00:02:21,862 --> 00:02:25,185
+The application checks the inputs before calculating a score.
+
+44
+00:02:27,400 --> 00:02:30,264
+The customer list sorts accounts by risk.
+
+45
+00:02:30,264 --> 00:02:33,538
+An agent can narrow the list by status,
+
+46
+00:02:33,538 --> 00:02:37,221
+search for an account, or export a call list.
+
+47
+00:02:37,221 --> 00:02:40,903
+The application keeps review marks in the current session.
+
+48
+00:02:40,903 --> 00:02:44,586
+Agents should export their work before reloading the page.
+
+49
+00:02:46,400 --> 00:02:47,639
+Consider this customer.
+
+50
+00:02:47,639 --> 00:02:51,356
+A complaint and inactive status pushed the score higher.
+
+51
+00:02:51,356 --> 00:02:54,660
+The record also shows more distinct numbers than
+
+52
+00:02:54,660 --> 00:02:58,378
+calls, so the agent should check the measurement period.
+
+53
+00:02:58,378 --> 00:03:02,508
+A useful next question is whether support resolved the complaint.
+
+54
+00:03:02,508 --> 00:03:04,986
+The score helps prioritize the review.
+
+55
+00:03:04,986 --> 00:03:07,464
+Even a score of one hundred
+
+56
+00:03:07,464 --> 00:03:10,355
+cannot guarantee that a customer will leave.
+
+57
+00:03:12,400 --> 00:03:15,082
+On this test set, forty nine of
+
+58
+00:03:15,082 --> 00:03:17,764
+the fifty highest ranked customers eventually left.
+
+59
+00:03:17,764 --> 00:03:20,063
+The complaint rule found thirty nine.
+
+60
+00:03:20,063 --> 00:03:23,128
+Even with the best possible tie break, the
+
+61
+00:03:23,128 --> 00:03:26,193
+complaint list could include only forty five departures.
+
+62
+00:03:26,193 --> 00:03:28,492
+These results show why a manager
+
+63
+00:03:28,492 --> 00:03:30,791
+might try a different call list.
+
+64
+00:03:30,791 --> 00:03:33,473
+They give us no direct estimate of
+
+65
+00:03:33,473 --> 00:03:36,155
+how many people a call would retain.
+
+66
+00:03:38,400 --> 00:03:42,693
+The next step is a paid trial with one operator.
+
+67
+00:03:42,693 --> 00:03:46,986
+Randomly divide eligible accounts into two groups, give both teams
+
+68
+00:03:46,986 --> 00:03:50,850
+equal call budgets, and compare retention after ninety days.
+
+69
+00:03:50,850 --> 00:03:54,284
+Check performance on recent local data before starting.
+
+70
+00:03:54,284 --> 00:03:58,578
+If extra margin covers the costs and complaint rates remain
+
+71
+00:03:58,578 --> 00:04:01,900
+acceptable, the operator could consider a monthly team license.

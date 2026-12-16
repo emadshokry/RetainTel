@@ -30,3 +30,10 @@ models/*
 !models/README.md
 !models/verify_model.py
 !app/static/sample.csv
+
+Team-Study/
+Defense-AR.*
+Video-Script.*
+RetainTel-Team.*
+*.bundle
+*.pptx

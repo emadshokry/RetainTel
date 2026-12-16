@@ -20,7 +20,7 @@ Use values known at the end of month nine. Churn is the month-12 label and never
 | tariff_plan | 1 for pay as you go, 2 for a contract | is_contract, 0 or 1 |
 | status | 1 for active, 2 for inactive at observation time | is_inactive, 0 or 1 |
 
-Calculate the twelfth input, seconds_per_call, from total seconds divided by calls. Use 0 for a record with zero calls and zero seconds. Reject inconsistent call and time totals. Do not use a current account status collected after the prediction date.
+For the optional experiment, calculate the twelfth input, seconds_per_call, from total seconds divided by calls. Use 0 for a record with zero calls and zero seconds. Reject inconsistent call and time totals. Do not use a current account status collected after the prediction date.
 
 Age repeats the group information. Customer Value has no reproducible formula in the source description. Neither field is required for prediction. Retaining Age Group helps reproduce the original categories, but age-related performance differences should be reviewed before real use.
 
@@ -33,7 +33,7 @@ Age repeats the group information. Customer Value has no reproducible formula in
 
 ## Which representation to use
 
-Use the output of encode(build_features(clean_headers(...))) on the source feature tables, with the exact column order in X_train_ready. The function build_features removes age and customer_value from the original table. A future form will already omit both.
+Use the output of encode(build_features(clean_headers(...))) on the source feature tables, with the exact column order in X_train_ready. The function build_features removes age and customer_value from the original table. The web form already omits both.
 
 Use X_train_ready, X_val_ready and X_test_ready for tree models. For logistic regression and KNN, use the corresponding scaled arrays. Fit the scaler once on training rows only. Step 18 also evaluates models without seconds_per_call. The selected forest uses the eleven original inputs after encoding. It does not require a scaler. See the [model guide](../models/README.md).
 

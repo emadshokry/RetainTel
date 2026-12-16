@@ -6,9 +6,25 @@ A telecom retention team can call only a limited number of customers each day. R
 
 [Read the proposal (PDF)](docs/RetainTel-Proposal.pdf) or [download the editable version (Word)](docs/RetainTel-Proposal.docx).
 
+## Demo and submission
+
+[Open RetainTel](https://retaintel.appreciativeperiwinkle256.chatgpt.site/) with anonymous examples only. Choose New prediction, select High risk example and press Predict risk. For batch scoring, import [the sample CSV](app/static/sample.csv). Expect 24 records and 4 review flags.
+
+![RetainTel overview](docs/screens/view1.jpg)
+
+[Ranked queue](docs/screens/view2.jpg) · [Customer review](docs/screens/view3.jpg) · [Model insights](docs/screens/view4.jpg)
+
+| Topic | Files |
+| --- | --- |
+| Walkthrough | [Video, 4 min 2 sec](docs/RetainTel.mp4), [English captions](docs/RetainTel.srt) |
+| Presentation | [Slides (PDF)](docs/RetainTel-Slides.pdf) |
+| Engineering | [Architecture and checks](docs/Architecture.md), [user guide and API](app/README.md), [model contract](models/README.md) |
+
+The video uses synthetic English narration and real interface screenshots.
+
 ## Project status
 
-[Open the executed notebook](notebooks/RetainTel.ipynb) for Steps 3–19. The [UCI Iranian Churn dataset](data/README.md) has 3,150 rows, 13 candidate inputs and one target. The selected forest is trained and tested. The [web app and API](app/README.md) are complete for Steps 20–25. The [hosted demo](https://retaintel.appreciativeperiwinkle256.chatgpt.site) is private. See the app guide to run locally or generate a standalone HTML demo.
+[Open the executed notebook](notebooks/RetainTel.ipynb) for Steps 3–19. The [UCI Iranian Churn dataset](data/README.md) has 3,150 rows, 13 candidate inputs and one target. The selected forest is trained and tested. The [web app and API](app/README.md) are complete for Steps 20–25. The [hosted demo](https://retaintel.appreciativeperiwinkle256.chatgpt.site) is public. See the app guide to run locally or generate a standalone HTML demo.
 
 Of 3,150 records, 495 show churn (15.71%). Predicting that everyone stays would miss all 495 while scoring 84.29% on the full file. These percentages describe the dataset, not a model evaluation.
 
