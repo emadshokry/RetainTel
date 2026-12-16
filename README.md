@@ -8,7 +8,7 @@ A telecom retention team can call only a limited number of customers each day. R
 
 ## Project status
 
-[Open the executed notebook](notebooks/RetainTel.ipynb) for Steps 3–19. The [UCI Iranian Churn dataset](data/README.md) has 3,150 rows, 13 candidate inputs and one target. The selected forest is trained and tested. The web app and deployment are pending.
+[Open the executed notebook](notebooks/RetainTel.ipynb) for Steps 3–19. The [UCI Iranian Churn dataset](data/README.md) has 3,150 rows, 13 candidate inputs and one target. The selected forest is trained and tested. The [web app and API](app/README.md) are complete for Steps 20–25. The [hosted demo](https://retaintel.appreciativeperiwinkle256.chatgpt.site) is private. See the app guide to run locally or generate a standalone HTML demo.
 
 Of 3,150 records, 495 show churn (15.71%). Predicting that everyone stays would miss all 495 while scoring 84.29% on the full file. These percentages describe the dataset, not a model evaluation.
 

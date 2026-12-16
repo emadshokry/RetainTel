@@ -1,0 +1,13 @@
+{
+  "subscription_length": ["Tenure (months)",1,1200],
+  "tariff_plan": ["Tariff plan",1,2,["Pay as you go","Contract"]],
+  "status": ["Account status",1,2,["Active","Inactive"]],
+  "charge_amount": ["Charge level",0,10],
+  "age_group": ["Age group",1,5,["1 · Youngest","2","3","4","5 · Oldest"]],
+  "complains": ["Complaint",0,1,["No complaint","Complaint filed"]],
+  "frequency_of_use": ["Calls",0,1000000],
+  "seconds_of_use": ["Call time (seconds)",0,25000000],
+  "call_failure": ["Failed calls",0,1000000],
+  "frequency_of_sms": ["Text messages",0,1000000],
+  "distinct_called_numbers": ["Distinct numbers",0,1000000]
+}

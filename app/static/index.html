@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RetainTel — Customer retention</title>
+<meta name="description" content="Explore customer churn risk, review individual accounts and prioritize a call list with RetainTel.">
+<link rel="icon" href="/static/logo.svg">
+<link rel="preload" href="/static/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/style.css">
+
+</head>
+<body>
+<header><div class="wrap top">
+<a class="brand" href="#overview" aria-label="RetainTel overview"><img src="/static/logo.svg" alt="">RetainTel</a>
+<nav aria-label="Main">
+<a href="#overview" data-page="overview"><i data-i="overview"></i>Overview</a>
+<a href="#customers" data-page="customers"><i data-i="users"></i>Customers</a>
+<a href="#model" data-page="model"><i data-i="activity"></i>Model insights</a>
+</nav>
+<div class="tools">
+<button class="round" id="theme" data-act="theme" title="Switch theme" aria-label="Switch theme"><i data-i="moon"></i></button>
+<button class="round" data-act="help" title="How RetainTel works" aria-label="Help"><i data-i="help"></i></button>
+<span class="vline"></span>
+<button class="profile" data-act="about" title="Project team" aria-label="Project team"><span>ES</span><i data-i="down"></i></button>
+</div>
+</div></header>
+<main id="main" class="wrap"><div class="loading" role="status">Preparing customer scores…</div></main>
+<footer class="wrap"><span>RetainTel <span class="footnote">· Customer retention workspace</span></span><button class="link" data-act="about">Project team</button></footer>
+<div id="toast" role="status"></div>
+<dialog id="dlg" aria-labelledby="dtitle"></dialog>
+<script type="module" src="/static/dashboard.js"></script></body></html>
