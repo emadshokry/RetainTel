@@ -8,7 +8,7 @@ A telecom retention team can call only a limited number of customers each day. R
 
 ## Demo and submission
 
-[Open RetainTel](https://retaintel.appreciativeperiwinkle256.chatgpt.site/) with anonymous examples only. Choose New prediction, select High risk example and press Predict risk. For batch scoring, import [the sample CSV](app/static/sample.csv). Expect 24 records and 4 review flags.
+[Open RetainTel](https://emadshokry.github.io/retaintel-demo/) with anonymous examples only. Choose New prediction, select High risk example and press Predict risk. For batch scoring, import [the sample CSV](app/static/sample.csv). Expect 24 records and 4 review flags.
 
 ![RetainTel overview](docs/screens/view1.jpg)
 
@@ -24,7 +24,7 @@ The video uses synthetic English narration and real interface screenshots.
 
 ## Project status
 
-[Open the executed notebook](notebooks/RetainTel.ipynb) for Steps 3–19. The [UCI Iranian Churn dataset](data/README.md) has 3,150 rows, 13 candidate inputs and one target. The selected forest is trained and tested. The [web app and API](app/README.md) are complete for Steps 20–25. The [hosted demo](https://retaintel.appreciativeperiwinkle256.chatgpt.site) is public. See the app guide to run locally or generate a standalone HTML demo.
+[Open the executed notebook](notebooks/RetainTel.ipynb) for Steps 3–19. The [UCI Iranian Churn dataset](data/README.md) has 3,150 rows, 13 candidate inputs and one target. The selected forest is trained and tested. The [web app and API](app/README.md) are complete for Steps 20–25. The [hosted demo](https://emadshokry.github.io/retaintel-demo/) is public. See the app guide to run locally or generate a standalone HTML demo.
 
 Of 3,150 records, 495 show churn (15.71%).
 
